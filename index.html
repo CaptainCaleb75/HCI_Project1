@@ -6,44 +6,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HIC Project 1</title>
+
     <style>
+        :root {
+            --bg: #eef2f6;
+            --surface: #fff;
+            --ink: #1b2430;
+            --muted: #546172;
+            --line: #cfd8e3;
+            --accent: #0f766e;
+            --accent-dark: #0b5a54;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: white;
-            text-align: center;
-            padding: 50px 20px;
             margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.55 sans-serif;
         }
-        h1 {
-            font-size: 48px;
-            color: blue;
-            margin-bottom: 40px;
+
+        :focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+
+        main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem 4rem;
         }
+
+        h1 { font: 700 2.1rem/1.2 serif; margin: 0 0 0.5rem; }
+        .lede { color: var(--muted); margin: 0 0 2rem; max-width: 60ch; }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        /* Link buttons use the same look as the buttons on the Rule pages */
         .button-container {
             display: grid;
-            grid-template-columns: repeat(2, minmax(150px, 200px));
-            justify-content: center;
-            gap: 20px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
         }
+
         .page-button {
             display: block;
-            padding: 18px 20px;
-            background-color: blue;
-            color: white;
+            font-weight: 600;
+            text-align: center;
             text-decoration: none;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 8px;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            border: 2px solid var(--accent);
+            background: var(--accent);
+            color: #fff;
         }
-        .page-button:hover {
-            background-color: navy;
+
+        .page-button:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+        @media (max-width: 480px) {
+            .button-container { grid-template-columns: 1fr; }
         }
-        @media (max-width: 300) {
-            .button-container {
-                grid-template-columns: 1fr;
-            }
-            /*^such that two-column wide buttons take up max 300px*/
-        }
+
         [class*="nav"] {
             all: revert;
         }
@@ -51,19 +77,25 @@
 </head>
 <body>
     <div id="navbar-holder"></div>
-    <h1>HCI Project 1: Welcome!</h1>
-    <h2>By: Caleb, Nate, Zach, & Anthony</h2>
-    
-    <div class="button-container">
-        <a class="page-button" href="GR-1/Consistency.html" target="_blank">Consistency</a>
-        <a class="page-button" href="GR-2/Universal.html" target="_blank">Shortcuts</a>
-        <a class="page-button" href="GR-3/informative_feedback.html" target="_blank">Informative Feedback</a>
-        <a class="page-button" href="GR-4/mystery.html" target="_blank">Informative Dialogue</a>
-        <a class="page-button" href="GR-5/signup.html" target="_blank">Error Handling</a>
-        <a class="page-button" href="GR-6/action_reversal.html" target="_blank">Permit Reversal of Actions</a>
-        <a class="page-button" href="GR-7/internal_locus_of_control.html" target="_blank">Internal Locus of Control</a>
-        <a class="page-button" href="GR-8/reduce_short_term_mem_load.html" target="_blank">Reduce Short-Term Mem. Load</a>
-    </div>
+
+    <main>
+        <h1>HCI Project 1: Welcome!</h1>
+        <p class="lede">By: Caleb, Nate, Zach, &amp; Anthony</p>
+
+        <section class="panel" aria-label="Golden Rules">
+            <div class="button-container">
+                <a class="page-button" href="GR-1/Consistency.html" target="_blank">Consistency</a>
+                <a class="page-button" href="GR-2/Universal.html" target="_blank">Shortcuts</a>
+                <a class="page-button" href="GR-3/informative_feedback.html" target="_blank">Informative Feedback</a>
+                <a class="page-button" href="GR-4/mystery.html" target="_blank">Informative Dialogue</a>
+                <a class="page-button" href="GR-5/signup.html" target="_blank">Error Handling</a>
+                <a class="page-button" href="GR-6/action_reversal.html" target="_blank">Permit Reversal of Actions</a>
+                <a class="page-button" href="GR-7/internal_locus_of_control.html" target="_blank">Internal Locus of Control</a>
+                <a class="page-button" href="GR-8/reduce_short_term_mem_load.html" target="_blank">Reduce Short-Term Mem. Load</a>
+            </div>
+        </section>
+    </main>
+
     <script src="./insert-nav.js"></script>
 </body>
 </html>
