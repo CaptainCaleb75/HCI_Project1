@@ -1,5 +1,49 @@
 <html>
     <body>
+        <style>
+            .nav-div {
+                --ink: #1b2430;
+                --accent: #0f766e;
+                background: var(--ink);
+                padding: 0.75rem 1.25rem;
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                font: 16px/1.55 sans-serif;
+                box-sizing: border-box;
+            }
+        
+            .nav-div *, .nav-div *::before, .nav-div *::after { box-sizing: border-box; }
+        
+            .nav-div a { text-decoration: none; }
+        
+            /* "8 Golden Rules" title, links home */
+            .nav-header-container { margin-right: auto; }
+            .nav-header {
+                margin: 0;
+                font: 700 1.25rem/1.2 serif;
+                color: #fff;
+            }
+        
+            /* Rule 1 to Rule 8 buttons, same look as the Rule 2 page nav */
+            .nav-button {
+                font: inherit;
+                font-weight: 600;
+                padding: 0.45rem 1rem;
+                border: 2px solid #fff;
+                border-radius: 6px;
+                background: transparent;
+                color: #fff;
+                cursor: pointer;
+            }
+        
+            .nav-button:hover { background: #fff; color: var(--ink); }
+        
+            .nav-div a:focus-visible,
+            .nav-button:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+        </style>
+        
         <div class="nav-div">
             <a href="/HCI_Project1/index.html" class="nav-header-container nav-home"><h1 class="navbar nav-header">8 Golden Rules</h1></a>
             <a href="/HCI_Project1/GR-1/Consistency.html"><button class="navbar nav-button">Rule 1</button></a>
