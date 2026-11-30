@@ -29,7 +29,6 @@
 
         [hidden] { display: none !important; }
 
-        /* ---------- Normal navbar and layout ---------- */
         .nav {
             background: var(--ink);
             padding: 0.75rem 1.25rem;
@@ -136,8 +135,13 @@
             margin-bottom: 0.5rem;
         }
 
-        /* The stage lets the No button jump around */
-        .chaos-stage { position: relative; height: 260px; }
+        /* The stage lets the No button jump around.
+           container-type lets the button move in cqw (% of the stage's width). */
+        .chaos-stage {
+            position: relative;
+            height: 260px;
+            container-type: inline-size;
+        }
         .chaos-stage button { position: absolute; }
 
         #chaos-yes {
@@ -150,13 +154,22 @@
             border-radius: 40px;
         }
 
+        /* Moves with `translate` (compositor-friendly) instead of left/top (forces layout).
+           --x is a percentage of the stage width, --y is pixels; both are set from JS. */
         #chaos-no {
+            left: 0;
+            top: 0;
+            translate: calc(var(--x, 0) * 1cqw) calc(var(--y, 0) * 1px);
+            transition: translate 0.3s;
             background: #00c853;
             border: 1px solid #00c853;
             font-size: 0.7rem;
             padding: 0.2rem 0.5rem;
             border-radius: 0;
-            transition: left 0.3s, top 0.3s;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #chaos-no { transition: none; }
         }
 
         #chaos .result { font: italic 1.1rem Georgia, serif; color: #4a148c; text-align: right; }
@@ -164,13 +177,14 @@
 </head>
 
 <body>
-    <div id="navbar-holder"></div>
+    <!-- One shared navbar for the start and consistent screens (hidden on the chaos screen) -->
+    <nav class="nav" id="main-nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <span>Golden Rule 1: Strive for consistency</span>
+    </nav>
+
     <!-- Screen 1: start -->
     <section id="start">
-        <nav class="nav" aria-label="Main">
-            <a href="../index.html">Home</a>
-            <span>Golden Rule 1: Strive for consistency</span>
-        </nav>
         <main>
             <h1>Consistent or Inconsistent?</h1>
             <p class="lede">Pick a version of the same page and see how it feels to use.</p>
@@ -183,10 +197,6 @@
 
     <!-- Screen 2: the consistent version -->
     <section id="consistent" hidden>
-        <nav class="nav" aria-label="Main">
-            <a href="../index.html">Home</a>
-            <span>Golden Rule 1: Strive for consistency</span>
-        </nav>
         <main>
             <h1>Do you like it?</h1>
             <p class="lede">Same navbar, same fonts, same button size and shape. Green means yes and red means no, just like you'd expect.</p>
@@ -220,23 +230,23 @@
 
     <script>
         const screens = ['start', 'consistent', 'chaos'];
+        const mainNav = document.getElementById('main-nav');
 
         const messages = {
             consistent: 'Just like what is on every other page. Very easy to use and consistent.',
             chaos: 'See how much harder it is to use a page that breaks every rule? You had to think about what to do, and you might have even gotten frustrated.'
         };
 
-        // Show one screen and hide the others
         function showScreen(name) {
             screens.forEach((id) => {
                 document.getElementById(id).hidden = (id !== name);
             });
+            mainNav.hidden = (name === 'chaos');
             document.querySelectorAll('.result').forEach((el) => el.textContent = '');
             resetNoButton();
             window.scrollTo(0, 0);
         }
 
-        // Any element with data-go="..." switches screens
         document.querySelectorAll('[data-go]').forEach((el) => {
             el.addEventListener('click', (event) => {
                 event.preventDefault();
@@ -244,32 +254,28 @@
             });
         });
 
-        // Yes / No buttons just show a short message
         document.querySelectorAll('#consistent .yes, #consistent .no').forEach((button) => {
             button.addEventListener('click', () => {
                 document.querySelector('#consistent .result').textContent = messages.consistent;
             });
         });
 
-        // ---------- The No button on the inconsistent page ----------
-
         const chaosResult = document.querySelector('#chaos .result');
         const noButton = document.getElementById('chaos-no');
 
-        // Where the No button sits at the start, then after each of its three jumps
         const noSpots = [
-            { left: '62%', top: '20px' },
-            { left: '5%',  top: '180px' },
-            { left: '70%', top: '210px' },
-            { left: '38%', top: '140px' }
+            { x: 62, y: 20 },
+            { x: 5,  y: 180 },
+            { x: 70, y: 210 },
+            { x: 38, y: 140 }
         ];
 
         const noPrompts = ['Really?', 'Why not?'];
         let noClicks = 0;
 
         function placeNoButton() {
-            noButton.style.left = noSpots[noClicks].left;
-            noButton.style.top = noSpots[noClicks].top;
+            noButton.style.setProperty('--x', noSpots[noClicks].x);
+            noButton.style.setProperty('--y', noSpots[noClicks].y);
         }
 
         function resetNoButton() {
@@ -277,18 +283,10 @@
             placeNoButton();
         }
 
-        // Clicks 1 and 2 jump and ask a question. Click 3 jumps and explains.
         noButton.addEventListener('click', () => {
-            if (noClicks < noSpots.length - 1) {
-                noClicks++;
-                placeNoButton();
-            }
-
-            if (noClicks <= noPrompts.length) {
-                chaosResult.textContent = noPrompts[noClicks - 1];
-            } else {
-                chaosResult.textContent = messages.chaos;
-            }
+            noClicks = Math.min(noClicks + 1, noSpots.length - 1);
+            placeNoButton();
+            chaosResult.textContent = noPrompts[noClicks - 1] ?? messages.chaos;
         });
 
         document.getElementById('chaos-yes').addEventListener('click', () => {
@@ -297,6 +295,5 @@
 
         resetNoButton();
     </script>
-    <script src="../insert-nav.js"></script>
 </body>
 </html>
