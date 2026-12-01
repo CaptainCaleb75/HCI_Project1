@@ -1,4 +1,4 @@
-# HCI Project 1
+# HCI Project 2
 
 **Group Members:** Caleb Magill, Nate Booth, Anthony Cruz, and Zachary Beatty
 
@@ -14,7 +14,10 @@ Refer to "Reports.pdf" for accompanying reports. You can access and run the proj
 4. Open `index.html` in VS Code.
 5. Click **Go Live** in the bottom-right corner of VS Code to launch the project in your browser (or right click `index.html` and click **Open with Live Server**).
 
-## Contributions of Each Group Member
+### GitHub Pages
+Our project is deployed on GitHub Pages at https://captaincaleb75.github.io/HCI_Project1/
+
+## Contributions of Each Group Member (Project 1)
 
 We divided the project by assigning each group member two HCI Golden Rules to implement, along with their respective reports. Additionally, one group member was responsible for creating the landing page, maintaining a consistent design across all pages, and combining the individual reports into a single PDF.
 
