@@ -59,7 +59,7 @@
                     <option value = 8>8</option>
                 </select>
                 <button type="button" id="sub_nav" style="display:inline;" onclick="
-                const form = document.getElementById('rule_form');
+                const form = this.form;
 
                 const f_data = new FormData(form);
                 const value = Object.fromEntries(f_data).rule_num;
