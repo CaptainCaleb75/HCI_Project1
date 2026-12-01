@@ -69,7 +69,7 @@
         go_button.addEventListener('click', function(e){
             e.preventDefault();
 
-            const f_data = new FormData(e.target);
+            const f_data = new FormData(form);
             const value = Object.fromEntries(f_data).rule_num;
             console.log(value);
             switch(value){
